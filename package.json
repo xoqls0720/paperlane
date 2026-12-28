@@ -1,0 +1,15 @@
+{
+  "name": "paperlane",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invoice and contract review for a Box folder, running on a Fly.io Sprite through the Box connector.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+# Dashboard host. The review itself runs on a Sprite, not on this Machine.
+# Deploy with: fly deploy --ha=false
+app = "paperlane-review"
+primary_region = "nrt"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8080"
+  PAPERLANE_MODE = "sandbox"
+  PAPERLANE_DATA_DIR = "/tmp/paperlane"
+  SPRITE_NAME = "paperlane-review"
+  SPRITE_GATEWAY_BASE = "http://sprite.internal/v1/gateway"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "3s"
+    grace_period = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

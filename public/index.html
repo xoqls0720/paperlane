@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Paperlane · Box document review</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/favicon.svg" alt="" width="32" height="32">
+      <div>
+        <h1>Paperlane</h1>
+        <p>Invoice and contract review for a Box folder</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="mode-pill" class="pill">Loading…</span>
+      <button id="theme-toggle" class="ghost" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-grid" aria-label="Workspace status">
+      <article class="card stat">
+        <h2>Sprite</h2>
+        <p id="sprite-name" class="big">—</p>
+        <p id="sprite-state" class="muted">Not prepared yet</p>
+        <div class="row">
+          <button id="btn-sprite" type="button">Prepare sprite</button>
+          <button id="btn-sprite-delete" class="ghost" type="button">Delete sprite</button>
+        </div>
+      </article>
+      <article class="card stat">
+        <h2>Box connector</h2>
+        <p id="conn-id" class="big">—</p>
+        <p id="conn-state" class="muted">The Box token stays in the connector, off the sprite.</p>
+      </article>
+      <article class="card stat">
+        <h2>Last review</h2>
+        <p id="last-summary" class="big">No review yet</p>
+        <p id="last-meta" class="muted">Run a review to see results.</p>
+      </article>
+    </section>
+
+    <section class="layout">
+      <aside class="card" aria-labelledby="docs-heading">
+        <div class="card-head">
+          <h2 id="docs-heading">Box folder</h2>
+          <button id="btn-refresh" class="ghost small" type="button">Refresh</button>
+        </div>
+        <p class="muted" id="folder-label"></p>
+        <ul id="doc-list" class="doc-list" aria-live="polite"></ul>
+
+        <details id="upload-box" class="upload">
+          <summary>Add a document to the sandbox folder</summary>
+          <form id="upload-form">
+            <label for="upload-name">File name</label>
+            <input id="upload-name" name="name" placeholder="invoice-4400-acme.txt" autocomplete="off" required>
+            <label for="upload-content">Contents</label>
+            <textarea id="upload-content" name="content" rows="8" placeholder="INVOICE&#10;Vendor: …&#10;Invoice Number: …" required></textarea>
+            <button type="submit">Add document</button>
+          </form>
+          <button id="btn-reset" class="ghost small" type="button">Reset sample folder</button>
+        </details>
+      </aside>
+
+      <section class="card results" aria-labelledby="review-heading">
+        <div class="card-head">
+          <h2 id="review-heading">Review</h2>
+          <div class="row">
+            <label class="check"><input id="publish" type="checkbox" checked> Write report back to Box</label>
+            <button id="btn-run" class="primary" type="button">Run review</button>
+          </div>
+        </div>
+        <p id="run-status" class="muted" role="status">Ready.</p>
+
+        <div id="summary-cards" class="summary-cards" hidden>
+          <div><span class="num" id="sum-docs">0</span><span>documents</span></div>
+          <div class="sev-high"><span class="num" id="sum-high">0</span><span>high</span></div>
+          <div class="sev-medium"><span class="num" id="sum-medium">0</span><span>medium</span></div>
+          <div class="sev-low"><span class="num" id="sum-low">0</span><span>low</span></div>
+        </div>
+
+        <div id="downloads" class="row" hidden>
+          <a id="dl-md" class="button ghost small" href="#">Download Markdown</a>
+          <a id="dl-json" class="button ghost small" href="#">Download JSON</a>
+          <span id="published" class="muted"></span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter findings by severity">
+          <button class="chip active" data-sev="all" type="button">All</button>
+          <button class="chip" data-sev="high" type="button">High</button>
+          <button class="chip" data-sev="medium" type="button">Medium</button>
+          <button class="chip" data-sev="low" type="button">Low</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="findings">
+            <thead><tr><th scope="col">Severity</th><th scope="col">Document</th><th scope="col">Check</th><th scope="col">Detail</th></tr></thead>
+            <tbody><tr><td colspan="4" class="muted">Findings appear here after a review.</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>Extracted fields</h3>
+        <div id="extracted" class="extracted"><p class="muted">Select a document after a review to inspect its fields.</p></div>
+      </section>
+    </section>
+
+    <section class="card" aria-labelledby="flow-heading">
+      <h2 id="flow-heading">How a review runs</h2>
+      <ol class="flow">
+        <li><strong>Prepare</strong><span>Create or reuse the sprite and copy the review worker onto it.</span></li>
+        <li><strong>Read</strong><span>The worker lists and downloads the folder through the Box connector gateway.</span></li>
+        <li><strong>Check</strong><span>Invoices and contracts are parsed into fields and checked for totals, dates, duplicates and missing clauses.</span></li>
+        <li><strong>Report</strong><span>A Markdown and JSON report is written back to the Box folder and shown here.</span></li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Activity</h2>
+      <ul id="activity" class="activity"><li class="muted">No activity yet.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Paperlane runs the review on a Fly.io Sprite and reaches Box through a Sprites connector.</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

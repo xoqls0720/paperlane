@@ -1,0 +1,17 @@
+INVOICE
+
+Vendor: Northwind Paper Co.
+Bill To: Harbor Studio
+Invoice Number: INV-1042
+Issue Date: 2026-12-03
+Due Date: 2027-01-02
+Currency: USD
+
+Description | Qty | Unit Price | Amount
+A4 copy paper, 5 ream box | 10 | 4.50 | 45.00
+Kraft envelopes, pack of 100 | 2 | 12.00 | 24.00
+Recycled notebooks | 6 | 3.25 | 19.50
+
+Subtotal: 88.50
+Tax: 8.85
+Total: 97.35

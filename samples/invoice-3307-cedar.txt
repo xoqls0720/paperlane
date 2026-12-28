@@ -1,0 +1,16 @@
+INVOICE
+
+Vendor: Cedar Office Supply
+Bill To: Harbor Studio
+Invoice Number: INV-3307
+Issue Date: 2026-11-20
+Due Date: 2026-12-20
+Currency: USD
+
+Description | Qty | Unit Price | Amount
+Desk organizers | 4 | 18.00 | 72.00
+Label rolls | 3 | 7.00 | 21.00
+
+Subtotal: 93.00
+Tax: 9.30
+Total: 102.30
